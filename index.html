@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>피트니스 & 영양 아카이브</title>
+  <!-- Tailwind CSS 로드 (디자인 프레임워크) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #0f172a; color: #e2e8f0; }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+  <div class="max-w-6xl mx-auto">
+    <!-- 헤더 -->
+    <header class="text-center my-8">
+      <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+        ⚡ FIT & NUTRITION ARCHIVE
+      </h1>
+      <p class="text-slate-400 mt-2 text-sm md:text-base">
+        근거 기반 운동 가이드, 바이오메카닉스, 맞춤 영양 & 계산기
+      </p>
+    </header>
+
+    <!-- 검색창 & 필터 버튼 -->
+    <div class="space-y-4 mb-8">
+      <!-- 검색창 -->
+      <div class="relative max-w-xl mx-auto">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="운동 부위, 종목, 보충제 검색..." 
+          class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+        >
+      </div>
+
+      <!-- 카테고리 필터 버튼 -->
+      <div class="flex flex-wrap justify-center gap-2" id="filterButtons">
+        <button onclick="filterCategory('all')" class="filter-btn px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold transition active">전체</button>
+        <button onclick="filterCategory('가슴')" class="filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">가슴</button>
+        <button onclick="filterCategory('등')" class="filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">등</button>
+        <button onclick="filterCategory('어깨')" class="filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">어깨</button>
+        <button onclick="filterCategory('하체')" class="filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">하체</button>
+        <button onclick="filterCategory('영양')" class="filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">영양/보충제</button>
+        <button onclick="filterCategory('계산기')" class="filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">도구/계산기</button>
+      </div>
+    </div>
+
+    <!-- 카드 그리드 영역 -->
+    <div id="cardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 자바스크립트로 카드가 자동 렌더링됩니다 -->
+    </div>
+  </div>
+
+  <!-- 간단 모달 (계산기/상세보기 팝업) -->
+  <div id="modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- 스크립트: 데이터 및 필터/검색 로직 -->
+  <script>
+    // 1. 여기에 운동 및 영양 데이터를 계속 추가하시면 됩니다.
+    const database = [
+      {
+        id: 1,
+        title: "시티드 케이블 로우",
+        category: "등",
+        tags: ["광배근", "승모근", "케이블"],
+        desc: "상체 힌지 각도에 따른 타깃 부위(하부 광배 vs 상부 등) 분리와 견갑대 컨트롤 큐잉.",
+        type: "info",
+        detail: "<b>셋업 포인트:</b> 골반을 중립으로 고정하고 흉추 신전을 유지합니다.<br><b>타깃별 궤적:</b> 팔꿈치를 옆구리에 붙여 당기면 광배근 하부, 45도 이상 벌려 당기면 능형근 및 중하부 승모근 타깃."
+      },
+      {
+        id: 2,
+        title: "스탠딩 머신 숄더 프레스",
+        category: "어깨",
+        tags: ["전면삼각근", "측면삼각근", "스탠딩"],
+        desc: "등받이 없이 기립 상태에서 복압과 둔근 텐션을 유지하며 수행하는 기능적 프레스.",
+        type: "info",
+        detail: "<b>바이오메카닉스:</b> 흉곽이 과도하게 눕지 않도록 둔근과 복압을 단단히 잡고, 수직 궤적으로 프레스합니다."
+      },
+      {
+        id: 3,
+        title: "인클라인 덤벨 프레스",
+        category: "가슴",
+        tags: ["쇄골두", "상부흉근", "덤벨"],
+        desc: "벤치 각도(30도)에 따른 쇄골지 개입 극대화 및 어깨 충돌을 방지하는 수렴 궤적.",
+        type: "info",
+        detail: "<b>주의사항:</b> 벤치 각도가 45도 이상 올라가면 전면 삼각근 개입이 급증하므로 15~30도를 권장합니다."
+      },
+      {
+        id: 4,
+        title: "크레아틴 모노하이드레이트",
+        category: "영양",
+        tags: ["ATP재합성", "파워증가", "보충제"],
+        desc: "체내 인산크레아틴 저장량 극대화 기전, 일일 권장 복용량(3~5g) 및 흡수 최적화 타이밍.",
+        type: "info",
+        detail: "<b>복용법:</b> 로딩기 없이 매일 3~5g 탄수화물/단백질 식사 직후 꾸준히 섭취하면 3~4주 후 포화 상태에 도달합니다."
+      },
+      {
+        id: 5,
+        title: "1RM 추정 계산기",
+        category: "계산기",
+        tags: ["1RM", "중량계산", "Epley공식"],
+        desc: "수행한 무게와 반복 횟수(Reps)를 기반으로 1RM 및 훈련 강도별(70~90%) 중량을 즉시 계산합니다.",
+        type: "tool-1rm"
+      },
+      {
+        id: 6,
+        title: "TDEE & 다이어트 매크로 계산기",
+        category: "계산기",
+        tags: ["기초대사량", "칼로리", "탄단지"],
+        desc: "체중, 키, 활동량을 바탕으로 유지 칼로리와 체지방 5% 감량을 위한 일일 섭취 칼로리를 산출합니다.",
+        type: "tool-tdee"
+      }
+    ];
+
+    let currentCategory = 'all';
+
+    // 2. 카드 렌더링 함수
+    function renderCards() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const grid = document.getElementById('cardGrid');
+      grid.innerHTML = '';
+
+      const filtered = database.filter(item => {
+        const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
+        const matchesSearch = item.title.toLowerCase().includes(query) || 
+                              item.desc.toLowerCase().includes(query) ||
+                              item.tags.some(tag => tag.toLowerCase().includes(query));
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">검색 결과가 없습니다.</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-slate-800/80 border border-slate-700 hover:border-blue-500/50 rounded-xl p-5 flex flex-col justify-between transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/10 cursor-pointer";
+        card.onclick = () => openDetail(item);
+
+        const tagsHtml = item.tags.map(t => `<span class="bg-slate-700/60 text-slate-300 text-xs px-2 py-0.5 rounded">#${t}</span>`).join(' ');
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded bg-blue-950 text-blue-400 border border-blue-800/50">${item.category}</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">${item.title}</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">${item.desc}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-700/50">
+            ${tagsHtml}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // 3. 카테고리 필터 변경
+    function filterCategory(cat) {
+      currentCategory = cat;
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        if (btn.innerText === cat || (cat === 'all' && btn.innerText === '전체') || (cat === '영양' && btn.innerText === '영양/보충제') || (cat === '계산기' && btn.innerText === '도구/계산기')) {
+          btn.className = "filter-btn px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold transition active";
+        } else {
+          btn.className = "filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition";
+        }
+      });
+      renderCards();
+    }
+
+    // 4. 모달 팝업 열기 (상세보기 및 계산기)
+    function openDetail(item) {
+      const modal = document.getElementById('modal');
+      const content = document.getElementById('modalContent');
+      
+      if (item.type === 'tool-1rm') {
+        content.innerHTML = `
+          <h2 class="text-xl font-bold text-white mb-4">🏋️ 1RM 추정 계산기</h2>
+          <div class="space-y-3 mb-4">
+            <div>
+              <label class="text-xs text-slate-400">수행 무게 (kg)</label>
+              <input type="number" id="rmWeight" value="100" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white">
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">반복 횟수 (Reps)</label>
+              <input type="number" id="rmReps" value="5" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white">
+            </div>
+            <button onclick="calc1RM()" class="w-full py-2 bg-blue-600 text-white font-bold rounded mt-2">계산하기</button>
+          </div>
+          <div id="rmResult" class="p-3 bg-slate-800 rounded text-center text-sm font-bold text-emerald-400"></div>
+        `;
+      } else if (item.type === 'tool-tdee') {
+        content.innerHTML = `
+          <h2 class="text-xl font-bold text-white mb-4">🔥 일일 에너지 소비량(TDEE) 계산기</h2>
+          <div class="space-y-3 mb-4">
+            <div>
+              <label class="text-xs text-slate-400">체중 (kg)</label>
+              <input type="number" id="tdeeWeight" value="74" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white">
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">신장 (cm)</label>
+              <input type="number" id="tdeeHeight" value="174" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white">
+            </div>
+            <button onclick="calcTDEE()" class="w-full py-2 bg-blue-600 text-white font-bold rounded mt-2">계산하기</button>
+          </div>
+          <div id="tdeeResult" class="p-3 bg-slate-800 rounded text-xs space-y-1 text-slate-200"></div>
+        `;
+      } else {
+        content.innerHTML = `
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-900 text-blue-300">${item.category}</span>
+          <h2 class="text-xl font-bold text-white mt-2 mb-4">${item.title}</h2>
+          <div class="text-slate-300 text-sm leading-relaxed space-y-3">${item.detail || item.desc}</div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 1RM 계산 로직 (Epley 공식)
+    function calc1RM() {
+      const w = parseFloat(document.getElementById('rmWeight').value);
+      const r = parseFloat(document.getElementById('rmReps').value);
+      if(!w || !r) return;
+      const oneRM = Math.round(w * (1 + r / 30));
+      document.getElementById('rmResult').innerHTML = `추정 1RM: <span class="text-xl text-white">${oneRM} kg</span><br><span class="text-xs text-slate-400 font-normal">(80% 중량: ${Math.round(oneRM * 0.8)} kg)</span>`;
+    }
+
+    // TDEE 계산 로직 (Mifflin-St Jeor 공식 기준 추정)
+    function calcTDEE() {
+      const w = parseFloat(document.getElementById('tdeeWeight').value);
+      const h = parseFloat(document.getElementById('tdeeHeight').value);
+      if(!w || !h) return;
+      const bmr = Math.round(10 * w + 6.25 * h - 5 * 30 + 5);
+      const tdee = Math.round(bmr * 1.375); // 가벼운 활동량 기준
+      document.getElementById('tdeeResult').innerHTML = `
+        <div class="text-emerald-400 font-bold text-sm text-center mb-2">예상 유지 칼로리: ${tdee} kcal</div>
+        <div>• <b>기초대사량 (BMR):</b> ~${bmr} kcal</div>
+        <div>• <b>대회 컷팅 목표 (-500kcal):</b> ~${tdee - 500} kcal</div>
+        <div>• <b>단백질 권장량 (체중x2.2g):</b> ~${Math.round(w * 2.2)}g</div>
+      `;
+    }
+
+    // 검색 이벤트 연결
+    document.getElementById('searchInput').addEventListener('input', renderCards);
+
+    // 초기 렌더링
+    renderCards();
+  </script>
+</body>
+</html>
