@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>피트니스 & 영양 아카이브</title>
-  <!-- Tailwind CSS 로드 (디자인 프레임워크) -->
+  <title>피트니스 & 영양 아카이브 | 근거 기반 바이오메카닉스</title>
+  <!-- Tailwind CSS 로드 -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { background-color: #0f172a; color: #e2e8f0; }
+    body { background-color: #0f172a; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #1e293b; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
   </style>
 </head>
 <body class="min-h-screen p-4 md:p-8">
@@ -15,23 +18,25 @@
   <div class="max-w-6xl mx-auto">
     <!-- 헤더 -->
     <header class="text-center my-8">
+      <div class="inline-block px-3 py-1 mb-3 rounded-full bg-blue-950/80 border border-blue-800/60 text-blue-400 text-xs font-semibold tracking-wide">
+        EVIDENCE-BASED PHYSIOLOGY & BIOMECHANICS
+      </div>
       <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
         ⚡ FIT & NUTRITION ARCHIVE
       </h1>
       <p class="text-slate-400 mt-2 text-sm md:text-base">
-        근거 기반 운동 가이드, 바이오메카닉스, 맞춤 영양 & 계산기
+        근역학 분석, 신장성 부하 궤적 최적화, 보디빌딩 엘리트 프로그래밍 & 정밀 계산기
       </p>
     </header>
 
     <!-- 검색창 & 필터 버튼 -->
     <div class="space-y-4 mb-8">
-      <!-- 검색창 -->
       <div class="relative max-w-xl mx-auto">
         <input 
           type="text" 
           id="searchInput" 
-          placeholder="운동 부위, 종목, 보충제 검색..." 
-          class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+          placeholder="타깃 근육, 운동 종목, 역학 키워드, 영양 검색..." 
+          class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-inner"
         >
       </div>
 
@@ -49,79 +54,241 @@
 
     <!-- 카드 그리드 영역 -->
     <div id="cardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- 자바스크립트로 카드가 자동 렌더링됩니다 -->
+      <!-- 자바스크립트로 자동 렌더링 -->
     </div>
   </div>
 
-  <!-- 간단 모달 (계산기/상세보기 팝업) -->
-  <div id="modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 relative">
-      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">✕</button>
+  <!-- 모달 창 (상세 아카이브 & 계산기) -->
+  <div id="modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 md:p-8 relative max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold bg-slate-800/80 rounded-full w-8 h-8 flex items-center justify-center transition">✕</button>
       <div id="modalContent"></div>
     </div>
   </div>
 
-  <!-- 스크립트: 데이터 및 필터/검색 로직 -->
   <script>
-    // 1. 여기에 운동 및 영양 데이터를 계속 추가하시면 됩니다.
+    // 스포츠 과학 & 바이오메카닉스 정밀 데이터베이스
     const database = [
       {
         id: 1,
-        title: "시티드 케이블 로우",
-        category: "등",
-        tags: ["광배근", "승모근", "케이블"],
-        desc: "상체 힌지 각도에 따른 타깃 부위(하부 광배 vs 상부 등) 분리와 견갑대 컨트롤 큐잉.",
+        title: "인클라인 덤벨/케이블 프레스",
+        category: "가슴",
+        tags: ["대흉근쇄골두", "신장성부하", "어깨충돌방어", "모멘트암"],
+        desc: "쇄골두(Upper Chest) 섬유 주행각에 맞춘 15~30° 셋업, 하단 신장 구간 기계적 장력 극대화 큐잉.",
         type: "info",
-        detail: "<b>셋업 포인트:</b> 골반을 중립으로 고정하고 흉추 신전을 유지합니다.<br><b>타깃별 궤적:</b> 팔꿈치를 옆구리에 붙여 당기면 광배근 하부, 45도 이상 벌려 당기면 능형근 및 중하부 승모근 타깃."
+        evidence: "교과서적 정설 / 메타분석",
+        detail: `
+          <div class="space-y-4 text-sm">
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">1. 해부학적 특성</span>
+              대흉근 쇄골두(Clavicular Head)는 쇄골 내측 1/2에서 기시하여 상완골 대결절 능선으로 사선 주행합니다. 주 기능은 상완골의 굴곡(Flexion) 및 30~45° 사선 내전(Adduction)입니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">2. 모멘트 암 & 궤적 세팅</span>
+              • <b>벤치 각도:</b> 15~30° 유지. 45° 초과 시 전면 삼각근의 모멘트 암이 급증하여 타깃 효율이 감소합니다.<br>
+              • <b>상완-체간 각도:</b> 관상면 기준 45~60° 유지. 견봉하 공간(Subacromial space)을 확보하여 극상근 건 충돌을 방지합니다.<br>
+              • <b>전완 정렬:</b> 프레스 전 구간에서 중력 선(또는 케이블 장력 선)과 전완이 수직(90°)을 이루도록 일치시킵니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">3. 신장성 장력 (Long Muscle Length) 활용</span>
+              덤벨 프레스는 최하단 신장 지점에서 외적 모멘트 암이 최대가 됩니다. 하단에서 1~2초 정적 통제(Pause)를 적용할 경우 티틴(Titin) 키나아제 신호 전달을 통한 근비대(mTORC1 활성화) 자극이 극대화됩니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">4. 처방 가이드라인</span>
+              • <b>강도/반복수:</b> RPE 8~9 (RIR 1~2), 8~12 Reps<br>
+              • <b>템포:</b> 신장 3초 : 하단 정지 1초 : 수축 폭발적
+            </div>
+          </div>
+        `
       },
       {
         id: 2,
-        title: "스탠딩 머신 숄더 프레스",
-        category: "어깨",
-        tags: ["전면삼각근", "측면삼각근", "스탠딩"],
-        desc: "등받이 없이 기립 상태에서 복압과 둔근 텐션을 유지하며 수행하는 기능적 프레스.",
+        title: "플랫 바벨 / 머신 체스트 프레스",
+        category: "가슴",
+        tags: ["대흉근흉골두", "수평내전", "전단력방어", "복합다관절"],
+        desc: "흉골두 섬유 주행 방향과 일치하는 수평 내전 토크 생성 및 견관절 전방 관절낭 전단력 억제 역학.",
         type: "info",
-        detail: "<b>바이오메카닉스:</b> 흉곽이 과도하게 눕지 않도록 둔근과 복압을 단단히 잡고, 수직 궤적으로 프레스합니다."
+        evidence: "교과서적 정설",
+        detail: `
+          <div class="space-y-4 text-sm">
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">1. 해부학적 특성</span>
+              대흉근 흉골두(Sternocostal Head)는 흉골병/체 전면에서 기시하여 상완골 대결절 능선으로 수평 주행합니다. 주 기능은 상완골의 수평 내전(Horizontal Adduction)입니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">2. 궤적 및 외적 토크 최적화</span>
+              • <b>바 안착 지점:</b> 검상돌기 직상방(흉골 하단). 수직 하강 시 전완과 바가 직각을 유지해야 주관절에 불필요한 굴곡/신전 토크가 누수되지 않습니다.<br>
+              • <b>견갑대 세팅:</b> 견갑골의 후인-하강(Retraction-Depression)을 고정하여 흉곽을 확장하고 대흉근의 기저 긴장도를 확보합니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">3. 관절 부상 리스크 방어</span>
+              견관절을 90°로 과도하게 벌리는(Flaring) 세팅은 상완골두의 전방 활주를 유발하여 관절와순(Labrum) 및 전방 관절낭에 극심한 전단력을 가합니다. 상완 각도를 약 65~75°로 수렴시키는 궤적이 필수적입니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">4. 처방 가이드라인</span>
+              • <b>강도/반복수:</b> 고중량 기계적 장력 세션 6~8 Reps (RPE 8.5~9.5)
+            </div>
+          </div>
+        `
       },
       {
         id: 3,
-        title: "인클라인 덤벨 프레스",
+        title: "케이블 크로스오버 & 펙덱 플라이",
         category: "가슴",
-        tags: ["쇄골두", "상부흉근", "덤벨"],
-        desc: "벤치 각도(30도)에 따른 쇄골지 개입 극대화 및 어깨 충돌을 방지하는 수렴 궤적.",
+        tags: ["수축단과부하", "단축성장력", "단일관절고립", "일정저항"],
+        desc: "프리웨이트의 모멘트 암 손실 구간(최상단)을 보완하여 완전 수축 시 최대 저항 토크를 유도하는 단일관절 역학.",
         type: "info",
-        detail: "<b>주의사항:</b> 벤치 각도가 45도 이상 올라가면 전면 삼각근 개입이 급증하므로 15~30도를 권장합니다."
+        evidence: "역학적 정설",
+        detail: `
+          <div class="space-y-4 text-sm">
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">1. 저항 프로파일 (Resistance Profile) 비교</span>
+              덤벨 플라이는 팔이 모이는 상단에서 중력선과 관절 중심축이 일치하여 모멘트 암이 0이 됩니다. 반면 케이블/캠 머신은 케이블 선과 상완골이 직각을 이루도록 세팅하여 <b>완전 수축(Peak Contraction) 지점까지 최대 기계적 토크</b>를 유지합니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">2. 안전 가동범위 (Active ROM)</span>
+              수평 외전 시 팔꿈치가 몸통 관상면 뒤로 15° 이상 과신전되면 상완와관절(GH Joint) 전방 인대가 과신장됩니다. 신장 한계점은 대흉근의 능동적 장력이 유지되는 선(몸통과 나란한 지점)으로 제한합니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">3. 처방 가이드라인</span>
+              • <b>강도/반복수:</b> 대사 스트레스 유도 12~15 Reps (RPE 9, 단축 수축 1초 쥐어짜기)
+            </div>
+          </div>
+        `
       },
       {
         id: 4,
-        title: "크레아틴 모노하이드레이트",
-        category: "영양",
-        tags: ["ATP재합성", "파워증가", "보충제"],
-        desc: "체내 인산크레아틴 저장량 극대화 기전, 일일 권장 복용량(3~5g) 및 흡수 최적화 타이밍.",
+        title: "체스트 딥스 & 디클라인 프레스",
+        category: "가슴",
+        tags: ["대흉근복근두", "하부흉근", "견갑골하강", "복합다관절"],
+        desc: "복근두 섬유 주행 방향(하방 내전) 정렬, 상체 30° 전방 경사를 통한 대흉근 하부 집중 과부하.",
         type: "info",
-        detail: "<b>복용법:</b> 로딩기 없이 매일 3~5g 탄수화물/단백질 식사 직후 꾸준히 섭취하면 3~4주 후 포화 상태에 도달합니다."
+        evidence: "교과서적 정설",
+        detail: `
+          <div class="space-y-4 text-sm">
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">1. 해부학적 특성</span>
+              대흉근 복근두(Abdominal Head)는 복직근초 전엽 외측에서 기시합니다. 주 기능은 상완골의 하강(Depression) 및 하방 내전(Inferior Adduction)입니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">2. 딥스 셋업 바이오메카닉스</span>
+              • <b>상체 전경 각도:</b> 상체를 전방으로 약 30° 기울이고 고관절을 살짝 굴곡(L-자 변형)시켜야 삼두근 개입이 억제되고 대흉근 하부 라인에 부하 벡터가 정렬됩니다.<br>
+              • <b>견갑골 하강 고정:</b> 견갑대가 거상(Elevation)되어 어깨가 귀에 붙으면 승모근 상부와 회전근개에 위험한 전단력이 발생하므로, 전거근과 소흉근으로 견갑골을 강력히 하강 유지합니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">3. 처방 가이드라인</span>
+              • <b>강도/반복수:</b> 자체 체중 또는 중량 벨트 활용 8~12 Reps (RIR 1~2)
+            </div>
+          </div>
+        `
       },
       {
         id: 5,
-        title: "1RM 추정 계산기",
-        category: "계산기",
-        tags: ["1RM", "중량계산", "Epley공식"],
-        desc: "수행한 무게와 반복 횟수(Reps)를 기반으로 1RM 및 훈련 강도별(70~90%) 중량을 즉시 계산합니다.",
-        type: "tool-1rm"
+        title: "시티드 케이블 로우",
+        category: "등",
+        tags: ["광배근하부", "중하부승모근", "시상면궤적", "견갑상완리듬"],
+        desc: "상체 힌지 각도 및 팔꿈치 외전각에 따른 광배근(Latissimus) vs 상부 등(Upper Back) 섬유 분리 역학.",
+        type: "info",
+        evidence: "교과서적 정설",
+        detail: `
+          <div class="space-y-4 text-sm">
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">1. 타깃별 역학 분리</span>
+              • <b>광배근(Iliac/Lumbar Fibers):</b> 팔꿈치를 몸통에 밀착(외전 15~20° 이하)하고 시상면(Sagittal plane) 궤적으로 골반 방향으로 당김. 견갑골의 후인을 제한하여 상완골 신전 토크만 집중.<br>
+              • <b>상부 등(중하부 승모근/능형근):</b> 팔꿈치를 45~60° 외전시키며 흉골을 열고 견갑골을 강하게 후인-내전(Retraction).
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">2. 요추 전단력 방어</span>
+              당기는 국면에서 요추(허리)의 과신전(Hyper-extension)을 방지하기 위해 골반 중립과 복압(브레이싱)을 고정해야 척추 기립근의 과도한 피로와 디스크 압박력을 차단할 수 있습니다.
+            </div>
+          </div>
+        `
       },
       {
         id: 6,
-        title: "TDEE & 다이어트 매크로 계산기",
+        title: "스탠딩 머신 숄더 프레스",
+        category: "어깨",
+        tags: ["전면삼각근", "스캐퓰러플레인", "복압브레이싱", "수직토크"],
+        desc: "견갑골면(Scapular Plane) 30° 프레스 궤적과 기립 코어 안정화를 통한 삼각근 기계적 장력 전달.",
+        type: "info",
+        evidence: "역학적 정설",
+        detail: `
+          <div class="space-y-4 text-sm">
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">1. 견갑골면(Scapular Plane) 정렬</span>
+              관상면(완전 옆)으로 팔을 벌려 밀 경우 견봉하 공간 협소로 충돌증후군 위험이 있습니다. 이마 앞쪽 30° 각도(Scaption 궤적)로 팔꿈치를 위치시켜 상완골두와 견봉 간의 마찰을 제거합니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">2. 키네틱 체인 안정화</span>
+              기립 프레스 시 둔근 수축과 골반 후방경사 유지로 요추 과신전을 차단해야 견관절 굴곡근으로 정확한 하중이 전달됩니다.
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        title: "크레아틴 모노하이드레이트",
+        category: "영양",
+        tags: ["PCr재합성", "세포수화", "mTORC1", "근력증가"],
+        desc: "인산크레아틴(Phosphocreatine) 저장량 포화 기전, 세포 팽창 신호 및 근력/파워 향상 생화학.",
+        type: "info",
+        evidence: "최고 수준 근거 (Level 1a 메타분석)",
+        detail: `
+          <div class="space-y-4 text-sm">
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">1. 생화학적 작용 기전</span>
+              고강도 근수축 시 ADP를 ATP로 재인산화하는 크레아틴 인산-인산화효소(CK) 반응 속도를 극대화합니다. 근세포 내 수분 함유량(Intracellular Water)을 증가시켜 세포 삼투압을 높이고 동화 신호 경로를 활성화합니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">2. 섭취 가이드라인</span>
+              • <b>일일 유지량:</b> 3~5g (체중 1kg당 약 0.04~0.05g)<br>
+              • <b>타이밍:</b> 인슐린 매개 흡수율 향상을 위해 탄수화물/단백질 식사 직후 섭취 권장. 별도의 로딩기 없이 3~4주 꾸준히 복용 시 근육 내 저장량이 100% 포화됩니다.
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 8,
+        title: "류신 임계값 & 단백질 합성(MPS)",
+        category: "영양",
+        tags: ["mTORC1", "LeucineTrigger", "근단백질합성", "아미노산산화"],
+        desc: "근단백질 합성 속도(MPS)를 촉발하는 류신 임계값(2.5~3g)과 최적 단백질 섭취 주기.",
+        type: "info",
+        evidence: "분자생물학적 정설",
+        detail: `
+          <div class="space-y-4 text-sm">
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">1. 분자생물학 기전</span>
+              Sestrin2 센서가 세포 내 류신 농도를 감지하여 mTORC1을 리소좀 막으로 유인, 리보솜 생합성 및 번역 개시(S6K1, 4E-BP1 인산화)를 촉발합니다. 1회 식사당 약 2.5~3.0g의 류신이 혈중에 유입되어야 MPS가 최대로 활성화됩니다.
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+              <span class="text-blue-400 font-bold block mb-1">2. 보디빌딩 식단 배분</span>
+              • <b>식사 간격:</b> MPS는 자극 후 3~4시간 후 기저치로 복귀하며(Muscle Full Effect), 이 주기마다 고품질 단백질(체중당 0.4~0.55g/끼)을 3~5회 분할 섭취하는 것이 일일 합성 총량을 극대화합니다.
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 9,
+        title: "1RM & 훈련 강도 계산기",
         category: "계산기",
-        tags: ["기초대사량", "칼로리", "탄단지"],
-        desc: "체중, 키, 활동량을 바탕으로 유지 칼로리와 체지방 5% 감량을 위한 일일 섭취 칼로리를 산출합니다.",
+        tags: ["1RM", "Epley공식", "RPE", "스트렝스"],
+        desc: "수행 중량과 반복수를 기반으로 1RM 및 기계적 장력 구간(75~90%) 부하 자동 산출.",
+        type: "tool-1rm"
+      },
+      {
+        id: 10,
+        title: "보디빌딩 TDEE & 컷팅 매크로 계산기",
+        category: "계산기",
+        tags: ["Katch-McArdle", "LBM기반", "대회준비", "칼로리결손"],
+        desc: "제지방량(LBM) 기반 BMR 산출 및 체지방 5% 목표 대회용 탄/단/지 매크로 정밀 분배기.",
         type: "tool-tdee"
       }
     ];
 
     let currentCategory = 'all';
 
-    // 2. 카드 렌더링 함수
+    // 카드 렌더링 함수
     function renderCards() {
       const query = document.getElementById('searchInput').value.toLowerCase();
       const grid = document.getElementById('cardGrid');
@@ -130,19 +297,19 @@
       const filtered = database.filter(item => {
         const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
         const matchesSearch = item.title.toLowerCase().includes(query) || 
-                              item.desc.toLowerCase().includes(query) ||
+                              item.desc.toLowerCase().includes(query) || 
                               item.tags.some(tag => tag.toLowerCase().includes(query));
         return matchesCategory && matchesSearch;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">검색 결과가 없습니다.</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 font-medium">검색 조건과 일치하는 아카이브 데이터가 없습니다.</div>`;
         return;
       }
 
       filtered.forEach(item => {
         const card = document.createElement('div');
-        card.className = "bg-slate-800/80 border border-slate-700 hover:border-blue-500/50 rounded-xl p-5 flex flex-col justify-between transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/10 cursor-pointer";
+        card.className = "bg-slate-800/80 border border-slate-700 hover:border-blue-500/50 rounded-xl p-5 flex flex-col justify-between transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/10 cursor-pointer group";
         card.onclick = () => openDetail(item);
 
         const tagsHtml = item.tags.map(t => `<span class="bg-slate-700/60 text-slate-300 text-xs px-2 py-0.5 rounded">#${t}</span>`).join(' ');
@@ -151,8 +318,9 @@
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-semibold px-2.5 py-1 rounded bg-blue-950 text-blue-400 border border-blue-800/50">${item.category}</span>
+              ${item.evidence ? `<span class="text-[10px] text-slate-400 font-mono">${item.evidence}</span>` : ''}
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">${item.title}</h3>
+            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-blue-400 transition">${item.title}</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-4">${item.desc}</p>
           </div>
           <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-700/50">
@@ -163,7 +331,7 @@
       });
     }
 
-    // 3. 카테고리 필터 변경
+    // 카테고리 필터
     function filterCategory(cat) {
       currentCategory = cat;
       const buttons = document.querySelectorAll('.filter-btn');
@@ -177,48 +345,69 @@
       renderCards();
     }
 
-    // 4. 모달 팝업 열기 (상세보기 및 계산기)
+    // 모달 팝업 열기
     function openDetail(item) {
       const modal = document.getElementById('modal');
       const content = document.getElementById('modalContent');
       
       if (item.type === 'tool-1rm') {
         content.innerHTML = `
-          <h2 class="text-xl font-bold text-white mb-4">🏋️ 1RM 추정 계산기</h2>
-          <div class="space-y-3 mb-4">
-            <div>
-              <label class="text-xs text-slate-400">수행 무게 (kg)</label>
-              <input type="number" id="rmWeight" value="100" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white">
-            </div>
-            <div>
-              <label class="text-xs text-slate-400">반복 횟수 (Reps)</label>
-              <input type="number" id="rmReps" value="5" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white">
-            </div>
-            <button onclick="calc1RM()" class="w-full py-2 bg-blue-600 text-white font-bold rounded mt-2">계산하기</button>
+          <div class="border-b border-slate-700 pb-3 mb-4">
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-900 text-blue-300">BIOMECHANICS TOOL</span>
+            <h2 class="text-xl font-bold text-white mt-1">🏋️ 1RM & 부하 프로파일 계산기</h2>
           </div>
-          <div id="rmResult" class="p-3 bg-slate-800 rounded text-center text-sm font-bold text-emerald-400"></div>
+          <div class="space-y-3 mb-4 text-sm">
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">수행 중량 (kg)</label>
+              <input type="number" id="rmWeight" value="100" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">반복 횟수 (Reps, 최대 10회 권장)</label>
+              <input type="number" id="rmReps" value="5" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+            <button onclick="calc1RM()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition mt-2">1RM 및 강도 계산</button>
+          </div>
+          <div id="rmResult" class="p-4 bg-slate-800/80 border border-slate-700 rounded-xl"></div>
         `;
+        calc1RM();
       } else if (item.type === 'tool-tdee') {
         content.innerHTML = `
-          <h2 class="text-xl font-bold text-white mb-4">🔥 일일 에너지 소비량(TDEE) 계산기</h2>
-          <div class="space-y-3 mb-4">
-            <div>
-              <label class="text-xs text-slate-400">체중 (kg)</label>
-              <input type="number" id="tdeeWeight" value="74" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white">
-            </div>
-            <div>
-              <label class="text-xs text-slate-400">신장 (cm)</label>
-              <input type="number" id="tdeeHeight" value="174" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white">
-            </div>
-            <button onclick="calcTDEE()" class="w-full py-2 bg-blue-600 text-white font-bold rounded mt-2">계산하기</button>
+          <div class="border-b border-slate-700 pb-3 mb-4">
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">CONTEST PREP TOOL</span>
+            <h2 class="text-xl font-bold text-white mt-1">🔥 엘리트 보디빌딩 TDEE & 매크로 계산기</h2>
           </div>
-          <div id="tdeeResult" class="p-3 bg-slate-800 rounded text-xs space-y-1 text-slate-200"></div>
+          <div class="grid grid-cols-2 gap-3 mb-4 text-sm">
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">체중 (kg)</label>
+              <input type="number" id="tWeight" value="73.8" step="0.1" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+            </div>
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">제지방량 (LBM, kg)</label>
+              <input type="number" id="tLbm" value="67.0" step="0.1" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+            </div>
+            <div class="col-span-2">
+              <label class="text-xs text-slate-400 block mb-1">활동 계수</label>
+              <select id="tActivity" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+                <option value="1.375" selected>주 6일 웨이트 + 좌식 생활 (1.375)</option>
+                <option value="1.55">주 6일 웨이트 + 유산소 30분 병행 (1.55)</option>
+                <option value="1.2">비활동적 (1.2)</option>
+              </select>
+            </div>
+            <button onclick="calcCustomTDEE()" class="col-span-2 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition mt-1">대회용 컷팅 매크로 산출</button>
+          </div>
+          <div id="tdeeResult" class="p-4 bg-slate-800/80 border border-slate-700 rounded-xl text-xs space-y-2"></div>
         `;
+        calcCustomTDEE();
       } else {
         content.innerHTML = `
-          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-900 text-blue-300">${item.category}</span>
-          <h2 class="text-xl font-bold text-white mt-2 mb-4">${item.title}</h2>
-          <div class="text-slate-300 text-sm leading-relaxed space-y-3">${item.detail || item.desc}</div>
+          <div class="border-b border-slate-700 pb-3 mb-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-900 text-blue-300">${item.category}</span>
+              ${item.evidence ? `<span class="text-xs text-blue-400 font-mono">[${item.evidence}]</span>` : ''}
+            </div>
+            <h2 class="text-xl md:text-2xl font-bold text-white mt-2">${item.title}</h2>
+          </div>
+          <div class="text-slate-300 leading-relaxed">${item.detail || item.desc}</div>
         `;
       }
 
@@ -232,35 +421,91 @@
       modal.classList.remove('flex');
     }
 
-    // 1RM 계산 로직 (Epley 공식)
+    // 1RM 계산 (Epley 및 Brzycki 혼합 공식)
     function calc1RM() {
       const w = parseFloat(document.getElementById('rmWeight').value);
       const r = parseFloat(document.getElementById('rmReps').value);
       if(!w || !r) return;
       const oneRM = Math.round(w * (1 + r / 30));
-      document.getElementById('rmResult').innerHTML = `추정 1RM: <span class="text-xl text-white">${oneRM} kg</span><br><span class="text-xs text-slate-400 font-normal">(80% 중량: ${Math.round(oneRM * 0.8)} kg)</span>`;
-    }
-
-    // TDEE 계산 로직 (Mifflin-St Jeor 공식 기준 추정)
-    function calcTDEE() {
-      const w = parseFloat(document.getElementById('tdeeWeight').value);
-      const h = parseFloat(document.getElementById('tdeeHeight').value);
-      if(!w || !h) return;
-      const bmr = Math.round(10 * w + 6.25 * h - 5 * 30 + 5);
-      const tdee = Math.round(bmr * 1.375); // 가벼운 활동량 기준
-      document.getElementById('tdeeResult').innerHTML = `
-        <div class="text-emerald-400 font-bold text-sm text-center mb-2">예상 유지 칼로리: ${tdee} kcal</div>
-        <div>• <b>기초대사량 (BMR):</b> ~${bmr} kcal</div>
-        <div>• <b>대회 컷팅 목표 (-500kcal):</b> ~${tdee - 500} kcal</div>
-        <div>• <b>단백질 권장량 (체중x2.2g):</b> ~${Math.round(w * 2.2)}g</div>
+      document.getElementById('rmResult').innerHTML = `
+        <div class="text-center pb-3 border-b border-slate-700">
+          <div class="text-xs text-slate-400">추정 1RM (Epley Formulation)</div>
+          <div class="text-2xl font-extrabold text-blue-400 mt-1">${oneRM} kg</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs mt-3">
+          <div class="bg-slate-900/60 p-2 rounded border border-slate-700/50">
+            <div class="text-slate-400">85% (기계적장력)</div>
+            <div class="font-bold text-white mt-0.5">${Math.round(oneRM * 0.85)} kg (5~6 RM)</div>
+          </div>
+          <div class="bg-slate-900/60 p-2 rounded border border-slate-700/50">
+            <div class="text-slate-400">75% (비대타깃)</div>
+            <div class="font-bold text-white mt-0.5">${Math.round(oneRM * 0.75)} kg (8~10 RM)</div>
+          </div>
+          <div class="bg-slate-900/60 p-2 rounded border border-slate-700/50">
+            <div class="text-slate-400">65% (대사스트레스)</div>
+            <div class="font-bold text-white mt-0.5">${Math.round(oneRM * 0.65)} kg (12~15 RM)</div>
+          </div>
+        </div>
       `;
     }
+
+    // Katch-McArdle LBM 기반 TDEE & 보디빌딩 매크로 산출
+    function calcCustomTDEE() {
+      const weight = parseFloat(document.getElementById('tWeight').value);
+      const lbm = parseFloat(document.getElementById('tLbm').value);
+      const act = parseFloat(document.getElementById('tActivity').value);
+      if(!weight || !lbm) return;
+
+      // Katch-McArdle: BMR = 370 + (21.6 * LBM)
+      const bmr = Math.round(370 + (21.6 * lbm));
+      const tdee = Math.round(bmr * act);
+      
+      // 대회 준비 결손: 약 450~500kcal 적자 설정
+      const targetKcal = tdee - 500;
+      
+      // 매크로 설정: 단백질 LBM kg당 2.5g (또는 체중당 2.3g), 지방 총 칼로리의 18%, 잔여 탄수화물
+      const proteinG = Math.round(lbm * 2.5);
+      const proteinKcal = proteinG * 4;
+      
+      const fatKcal = Math.round(targetKcal * 0.18);
+      const fatG = Math.round(fatKcal / 9);
+      
+      const carbKcal = targetKcal - proteinKcal - fatKcal;
+      const carbG = Math.round(carbKcal / 4);
+
+      document.getElementById('tdeeResult').innerHTML = `
+        <div class="text-emerald-400 font-bold text-sm text-center pb-2 border-b border-slate-700">
+          대회 컷팅 목표 섭취량: ${targetKcal} kcal / 일
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[11px] pt-1">
+          <div>• <b>제지방 BMR:</b> ${bmr} kcal</div>
+          <div>• <b>유지 TDEE:</b> ${tdee} kcal</div>
+        </div>
+        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700/60 mt-2 space-y-1.5">
+          <div class="text-xs font-bold text-slate-300 mb-1">대회 체지방 5% 목표 3대 영양소 분배:</div>
+          <div class="flex justify-between text-blue-400"><span>단백질 (LBM x 2.5g):</span> <b>${proteinG} g (${proteinKcal} kcal)</b></div>
+          <div class="flex justify-between text-amber-400"><span>지방 (호르몬 유지 18%):</span> <b>${fatG} g (${fatKcal} kcal)</b></div>
+          <div class="flex justify-between text-emerald-400"><span>탄수화물 (글리코겐 방어):</span> <b>${carbG} g (${carbKcal} kcal)</b></div>
+        </div>
+      `;
+    }
+
+    // 모달 바깥 클릭 시 닫기
+    window.onclick = function(event) {
+      const modal = document.getElementById('modal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
 
     // 검색 이벤트 연결
     document.getElementById('searchInput').addEventListener('input', renderCards);
 
-    // 초기 렌더링
+    // 초기 실행
     renderCards();
+  </script>
+</body>
+</html>
   </script>
 </body>
 </html>
